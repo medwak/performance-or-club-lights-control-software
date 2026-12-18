@@ -1,0 +1,30 @@
+{
+  "bpm": 126,
+  "output": {"type": "sim"},
+  "fixtures": [
+    {"id": "par1", "profile": "rgbw_par", "address": 1},
+    {"id": "par2", "profile": "rgbw_par", "address": 7},
+    {"id": "par3", "profile": "rgbw_par", "address": 13},
+    {"id": "par4", "profile": "rgbw_par", "address": 19},
+    {"id": "bar1", "profile": "led_bar_rgb", "address": 31},
+    {"id": "bar2", "profile": "led_bar_rgb", "address": 36},
+    {"id": "mh1", "profile": "moving_head", "address": 101},
+    {"id": "mh2", "profile": "moving_head", "address": 121},
+    {"id": "strobe1", "profile": "strobe", "address": 201}
+  ],
+  "groups": {
+    "pars": ["par1", "par2", "par3", "par4"],
+    "bars": ["bar1", "bar2"],
+    "heads": ["mh1", "mh2"]
+  },
+  "cues": [
+    {"name": "House", "fade": 2, "state": {"pars": {"dimmer": 0.35, "color": "#ffb060"}}},
+    {"name": "Warm wash", "fade": 3, "state": {"pars": {"dimmer": 0.7, "color": "#ff5a1f"}, "bars": {"dimmer": 0.4, "color": "#ff2a00"}}},
+    {"name": "Club rainbow", "fade": 1, "state": {"heads": {"dimmer": 1, "color": "#ffffff", "pan": 0.5, "tilt": 0.6}},
+     "effects": [{"name": "rainbow", "group": "pars"}, {"name": "chase", "group": "bars", "rate": 2},
+                 {"name": "circle", "group": "heads"}]},
+    {"name": "Drop", "fade": 0, "state": {"all": {"dimmer": 1, "color": "#ffffff"}},
+     "effects": [{"name": "beat_flash", "group": "all"}, {"name": "strobe", "group": "strobe1", "speed": 0.7}]},
+    {"name": "Blackout", "fade": 1.5, "state": {}}
+  ]
+}
